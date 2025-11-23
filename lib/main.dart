@@ -3,23 +3,41 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import 'theme/theme.dart';
+
+// PETS
 import 'features/pets/hive/hive_registry.dart';
 import 'features/pets/models/pet_model.dart';
+
+// HEALTH
+import 'features/health/models/health_record.dart';
+
 import 'navigation/bottom_nav.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Hive local DB
+
+  // HIVE INIT
   await Hive.initFlutter();
 
-  // Register all adapters in your registry
+
+  // REGISTER ADAPTERS
+
+  // Pets
   await registerHiveAdapters();
 
-  // OPEN BOXES
-  await Hive.openBox<PetModel>('petsBox');
+  // Health (Member 2)
+  Hive.registerAdapter(HealthRecordAdapter());
 
-  // Wrap with ProviderScope for Riverpod
+
+  // OPEN HIVE BOXES
+  
+  await Hive.openBox<PetModel>('petsBox');
+  await Hive.openBox<HealthRecord>('healthBox');
+
+
+  // RUN APP WITH RIVERPOD
+
   runApp(const ProviderScope(child: FurTrackApp()));
 }
 
