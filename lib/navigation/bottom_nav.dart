@@ -7,6 +7,10 @@ import '../features/pets/ui/home_screen.dart';
 // MEMBER 2 - Health
 import '../features/health/ui/health_home_screen.dart';
 
+// MEMBER 3 - Expences
+import '../features/expenses/ui/expense_home_screen.dart';
+
+
 class RootNavigation extends ConsumerStatefulWidget {
   const RootNavigation({super.key});
 
@@ -21,7 +25,7 @@ class _RootNavigationState extends ConsumerState<RootNavigation> {
   final List<Widget> _screens = const [
     HomeScreen(),          // Pets (Member 1)
     HealthHomeScreen(),    // Health (Member 2)
-    Placeholder(),         // Expenses (Member 3)
+    ExpenseHomeScreen(),         // Expenses (Member 3)
     Placeholder(),         // Reminders (Member 4)
   ];
 
