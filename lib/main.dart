@@ -11,28 +11,48 @@ import 'features/pets/models/pet_model.dart';
 // HEALTH
 import 'features/health/models/health_record.dart';
 
-// EXPENSES (Member 3)
+// EXPENSES 
 import 'features/expenses/models/expenses_model.dart';
+
+// REMINDERS
+import 'features/reminders/models/reminder_model.dart';
+import 'core/notification_service.dart';
 
 import 'navigation/bottom_nav.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // HIVE INIT
   await Hive.initFlutter();
 
-  // REGISTER ADAPTERS
-  await registerHiveAdapters(); // Pets
-  Hive.registerAdapter(HealthRecordAdapter()); // Health
-  Hive.registerAdapter(ExpenseModelAdapter()); // Expenses (important!)
+  // REGISTER PET ADAPTERS
+  await registerHiveAdapters();
 
-  // OPEN HIVE BOXES
+  // HEALTH (typeId = 2)
+  if (!Hive.isAdapterRegistered(2)) {
+    Hive.registerAdapter(HealthRecordAdapter());
+  }
+
+  // EXPENSES (typeId = 3)
+  if (!Hive.isAdapterRegistered(3)) {
+    Hive.registerAdapter(ExpenseModelAdapter());
+  }
+
+  // REMINDERS (typeId = 4)
+  if (!Hive.isAdapterRegistered(4)) {
+    Hive.registerAdapter(ReminderModelAdapter());
+  }
+
+  // OPEN BOXES
   await Hive.openBox<PetModel>('petsBox');
   await Hive.openBox<HealthRecord>('healthBox');
-  await Hive.openBox<ExpenseModel>('expensesBox'); // Expenses box
+  await Hive.openBox<ExpenseModel>('expensesBox');
+  await Hive.openBox<ReminderModel>('remindersBox');
 
-  // RUN APP WITH RIVERPOD
+  // NOTIFICATION SERVICE INIT
+  final notifications = NotificationService();
+  await notifications.init();
+
   runApp(const ProviderScope(child: FurTrackApp()));
 }
 

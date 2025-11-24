@@ -17,7 +17,7 @@ final expenseBoxProvider = Provider<Box<ExpenseModel>>((ref) {
 final expenseDataSourceProvider = Provider<ExpenseDataSourceImpl>((ref) {
   final box = ref.read(expenseBoxProvider);
   return ExpenseDataSourceImpl(box);
-});
+});  
 
 // Repository provider
 final expenseRepositoryProvider = Provider((ref) {
