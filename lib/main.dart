@@ -11,33 +11,28 @@ import 'features/pets/models/pet_model.dart';
 // HEALTH
 import 'features/health/models/health_record.dart';
 
+// EXPENSES (Member 3)
+import 'features/expenses/models/expenses_model.dart';
+
 import 'navigation/bottom_nav.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-
   // HIVE INIT
   await Hive.initFlutter();
 
-
   // REGISTER ADAPTERS
-
-  // Pets
-  await registerHiveAdapters();
-
-  // Health (Member 2)
-  Hive.registerAdapter(HealthRecordAdapter());
-
+  await registerHiveAdapters(); // Pets
+  Hive.registerAdapter(HealthRecordAdapter()); // Health
+  Hive.registerAdapter(ExpenseModelAdapter()); // Expenses (important!)
 
   // OPEN HIVE BOXES
-  
   await Hive.openBox<PetModel>('petsBox');
   await Hive.openBox<HealthRecord>('healthBox');
-
+  await Hive.openBox<ExpenseModel>('expensesBox'); // Expenses box
 
   // RUN APP WITH RIVERPOD
-
   runApp(const ProviderScope(child: FurTrackApp()));
 }
 
